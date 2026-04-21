@@ -1,0 +1,1092 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lesson 1.3: Meet Your AI Lab Partner - Standards Alignment</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .content {
+            padding: 30px;
+        }
+
+        .selector-section {
+            background: #e8f4f8;
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            border: 2px solid #667eea;
+        }
+
+        .selector-label {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+        .state-selector {
+            width: 100%;
+            padding: 15px;
+            font-size: 1rem;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            background: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .state-selector:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.2);
+        }
+
+        .standards-display {
+            display: none;
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .standards-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        .standards-header h2 {
+            font-size: 1.5rem;
+            margin-bottom: 5px;
+        }
+
+        .standards-section {
+            margin-bottom: 25px;
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 5px solid #667eea;
+        }
+
+        .standards-section h3 {
+            color: #667eea;
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #667eea;
+            padding-bottom: 5px;
+        }
+
+        .standard-item {
+            background: white;
+            margin: 10px 0;
+            padding: 15px;
+            border-radius: 8px;
+            border: 1px solid #e0e0e0;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        .standard-code {
+            font-weight: bold;
+            color: #667eea;
+            font-size: 0.9rem;
+        }
+
+        .standard-text {
+            margin-top: 5px;
+            color: #555;
+        }
+
+        .lesson-info {
+            background: #e8f4f8;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            border: 2px solid #667eea;
+        }
+
+        .lesson-info h3 {
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 20px;
+            color: #666;
+            background: #f8f9fa;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .content {
+                padding: 20px;
+            }
+            
+            .selector-section {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Lesson 1.3: Meet Your AI Lab Partner</h1>
+            <p>Standards Alignment Tool for Teachers</p>
+        </div>
+
+        <div class="content">
+            <div class="lesson-info">
+                <h3>Lab Overview</h3>
+                <p><strong>Lab 1.3</strong> is the first hands-on experimentation day where students conduct structured experiments with an AI model (Textual AI). Through nine guided experiments, students test capabilities (explanation, creativity, instruction-following) and limitations (real-time information, visual processing, time tracking). Students document observations in field journals using scientific methodology, developing skills in systematic observation, hypothesis testing, and evidence-based reasoning. Students use whichever AI model the teacher directs — Claude, ChatGPT, Gemini, or another — opened in a separate browser tab alongside the lesson.</p>
+            </div>
+
+            <div class="selector-section">
+                <div class="selector-label">Select your state or standards framework:</div>
+                <select id="stateSelector" class="state-selector">
+                    <option value="">-- Choose State Standards --</option>
+                    <option value="texas">Texas (TEKS)</option>
+                    <option value="california">California</option>
+                    <option value="florida">Florida</option>
+                    <option value="new_york">New York</option>
+                    <option value="pennsylvania">Pennsylvania</option>
+                    <option value="illinois">Illinois</option>
+                    <option value="ohio">Ohio</option>
+                    <option value="georgia">Georgia</option>
+                    <option value="north_carolina">North Carolina</option>
+                    <option value="michigan">Michigan</option>
+                    <option value="virginia">Virginia</option>
+                    <option value="washington">Washington</option>
+                    <option value="mississippi">Mississippi</option>
+                    <option value="colorado">Colorado</option>
+                    <option value="tennessee">Tennessee</option>
+                    <option value="ccss_math">Common Core State Standards (CCSS) - Math</option>
+                    <option value="ngss">Next Generation Science Standards (NGSS)</option>
+                    <option value="iste">ISTE Standards for Students</option>
+                    <option value="csta">CSTA K-12 Computer Science Standards</option>
+                    <option value="c3">C3 Framework for Social Studies</option>
+                </select>
+            </div>
+
+            <div id="standardsDisplay" class="standards-display">
+                <!-- Standards content will be populated here -->
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>Understanding AI: A Conceptual and Experiential Approach - Lab 1.3</p>
+        </div>
+    </div>
+
+    <script>
+        const standardsData = {
+            texas: {
+                title: "Texas Essential Knowledge and Skills (TEKS)",
+                sections: {
+                    "CTE - Information Technology": [
+                        {
+                            code: "IT §130.277(c)(6)(A)",
+                            text: "The student analyzes the impact of emerging technologies. The student is expected to evaluate the impact of artificial intelligence on society."
+                        },
+                        {
+                            code: "IT §130.277(c)(6)(C)",
+                            text: "The student is expected to analyze ethical and legal issues related to the use of information technology."
+                        }
+                    ],
+                    "Science - Scientific Investigation": [
+                        {
+                            code: "§112.34(b)(2)(A)",
+                            text: "Plan and implement comparative and descriptive investigations by making observations, asking well-defined questions, and using appropriate equipment and technology."
+                        },
+                        {
+                            code: "§112.34(b)(2)(B)",
+                            text: "Design and implement experimental investigations by making observations, asking well-defined questions, formulating testable hypotheses, and using appropriate equipment and technology."
+                        },
+                        {
+                            code: "§112.34(b)(2)(E)",
+                            text: "Demonstrate the use of course apparatus, equipment, techniques, and procedures."
+                        },
+                        {
+                            code: "§112.34(b)(2)(G)",
+                            text: "Organize and evaluate data and make inferences from data, including the use of tables, charts, and graphs."
+                        }
+                    ],
+                    "ELA - Research & Writing": [
+                        {
+                            code: "E1.13(C)",
+                            text: "Revise drafts to improve clarity, development, organization, style, diction, and sentence fluency."
+                        }
+                    ]
+                }
+            },
+            california: {
+                title: "California Education Standards",
+                sections: {
+                    "CTE - Information and Communication Technologies": [
+                        {
+                            code: "ICT 4.1",
+                            text: "Understand artificial intelligence concepts and identify real-world applications of AI systems."
+                        },
+                        {
+                            code: "ICT 4.2",
+                            text: "Analyze ethical implications of artificial intelligence in society."
+                        },
+                        {
+                            code: "ICT 8.1",
+                            text: "Use critical thinking to make informed decisions and solve problems in technology contexts."
+                        }
+                    ],
+                    "Science - Investigation and Experimentation": [
+                        {
+                            code: "IE 1.a",
+                            text: "Select and use appropriate tools and technology to perform tests, collect data, analyze relationships, and display data."
+                        },
+                        {
+                            code: "IE 1.b",
+                            text: "Identify and communicate sources of unavoidable experimental error."
+                        },
+                        {
+                            code: "IE 1.d",
+                            text: "Formulate explanations by using logic and evidence."
+                        },
+                        {
+                            code: "IE 1.f",
+                            text: "Distinguish between hypothesis and theory as scientific terms."
+                        }
+                    ],
+                    "ELA - Writing": [
+                        {
+                            code: "W.9-10.10",
+                            text: "Write routinely over extended time frames for a range of tasks, purposes, and audiences."
+                        }
+                    ]
+                }
+            },
+            florida: {
+                title: "Florida Standards",
+                sections: {
+                    "CTE - Information Technology": [
+                        {
+                            code: "IT-ITS 5.0",
+                            text: "Describe emerging technologies that affect the field of information technology."
+                        }
+                    ],
+                    "Digital Literacy & Computer Science": [
+                        {
+                            code: "CS.912.CS-CS.1.3",
+                            text: "Describe how artificial intelligence drives many software and physical systems."
+                        },
+                        {
+                            code: "CS.912.IC-SI.1.1",
+                            text: "Explain the impacts of computing on societal issues."
+                        }
+                    ],
+                    "Nature of Science": [
+                        {
+                            code: "SC.912.N.1.1",
+                            text: "Define a problem based on a specific body of knowledge; plan and carry out scientific investigations; identify variables; collect and organize data; interpret data in charts, tables, and graphics."
+                        },
+                        {
+                            code: "SC.912.N.1.3",
+                            text: "Recognize that the strength or usefulness of a scientific claim is evaluated through scientific argumentation, which depends on critical and logical thinking."
+                        },
+                        {
+                            code: "SC.912.N.1.4",
+                            text: "Identify sources of information and assess their reliability according to the strict standards of scientific investigation."
+                        }
+                    ],
+                    "ELA - Writing": [
+                        {
+                            code: "LAFS.910.W.3.10",
+                            text: "Write routinely over extended time frames and shorter time frames for a range of tasks, purposes, and audiences."
+                        }
+                    ]
+                }
+            },
+            new_york: {
+                title: "New York State Standards",
+                sections: {
+                    "Computer Science & Digital Fluency": [
+                        {
+                            code: "9-12.IC.5",
+                            text: "Describe ways that complex computer systems can be designed for inclusivity and to mitigate unintended consequences."
+                        },
+                        {
+                            code: "9-12.IC.7",
+                            text: "Investigate the use of computer science in multiple fields."
+                        }
+                    ],
+                    "Science - Scientific Inquiry": [
+                        {
+                            code: "Standard 1 - Key Idea 1",
+                            text: "The central purpose of scientific inquiry is to develop explanations of natural phenomena in a continuing and creative process."
+                        },
+                        {
+                            code: "Standard 1 - Key Idea 2",
+                            text: "Beyond the use of reasoning and consensus, scientific inquiry involves testing of proposed explanations involving the use of conventional techniques and procedures."
+                        },
+                        {
+                            code: "Standard 1 - Key Idea 3",
+                            text: "The observations made while testing proposed explanations, when analyzed using conventional and invented methods, provide new insights into natural phenomena."
+                        }
+                    ],
+                    "ELA - Writing": [
+                        {
+                            code: "W.9-10.10",
+                            text: "Write routinely over extended time frames and shorter time frames for a range of tasks, purposes, and audiences."
+                        }
+                    ]
+                }
+            },
+            pennsylvania: {
+                title: "Pennsylvania Academic Standards",
+                sections: {
+                    "Science and Technology": [
+                        {
+                            code: "3.2.10.A",
+                            text: "Apply the components of scientific processes to different types of investigations."
+                        },
+                        {
+                            code: "3.2.10.B",
+                            text: "Apply appropriate tools, materials, and processes to solve technological challenges."
+                        },
+                        {
+                            code: "3.2.12.A",
+                            text: "Evaluate experimental information for accuracy and adherence to science processes."
+                        },
+                        {
+                            code: "3.4.10.A",
+                            text: "Explain how scientific and technological developments affect personal, social, and workplace decisions."
+                        }
+                    ],
+                    "Career Education and Work": [
+                        {
+                            code: "13.3.11.C",
+                            text: "Identify and demonstrate literacy and computational skills necessary to process employment, business, and technology information."
+                        }
+                    ],
+                    "Writing": [
+                        {
+                            code: "CC.1.4.9-10.X",
+                            text: "Write routinely over extended time frames and shorter time frames for a range of discipline-specific tasks, purposes, and audiences."
+                        }
+                    ]
+                }
+            },
+            illinois: {
+                title: "Illinois Learning Standards",
+                sections: {
+                    "Computer Science": [
+                        {
+                            code: "9-12.IC.SI.1",
+                            text: "Evaluate the ways computing impacts personal, ethical, social, economic, and cultural practices."
+                        },
+                        {
+                            code: "9-12.IC.C.1",
+                            text: "Evaluate computational artifacts to maximize their beneficial effects and minimize harmful effects on society."
+                        }
+                    ],
+                    "Science - Inquiry and Investigation": [
+                        {
+                            code: "HS-ETS1-2",
+                            text: "Design a solution to a complex real-world problem by breaking it down into smaller, more manageable problems that can be solved through engineering."
+                        },
+                        {
+                            code: "HS-ETS1-3",
+                            text: "Evaluate a solution to a complex real-world problem based on prioritized criteria and trade-offs."
+                        }
+                    ],
+                    "ELA - Writing": [
+                        {
+                            code: "W.9-10.10",
+                            text: "Write routinely over extended time frames and shorter time frames for a range of tasks, purposes, and audiences."
+                        }
+                    ]
+                }
+            },
+            ohio: {
+                title: "Ohio Learning Standards",
+                sections: {
+                    "Computer Science": [
+                        {
+                            code: "CS.HS.IC.1",
+                            text: "Evaluate the beneficial and harmful effects computing has had on society."
+                        }
+                    ],
+                    "Science - Scientific Inquiry, Practice and Applications": [
+                        {
+                            code: "SI.A.2",
+                            text: "Design and conduct scientific investigations."
+                        },
+                        {
+                            code: "SI.A.3",
+                            text: "Use appropriate mathematics, tools and techniques to gather data and information."
+                        },
+                        {
+                            code: "SI.A.5",
+                            text: "Develop descriptions, models, explanations and predictions."
+                        },
+                        {
+                            code: "SI.A.6",
+                            text: "Think critically and logically to connect evidence and explanations."
+                        },
+                        {
+                            code: "SI.A.8",
+                            text: "Communicate and support a scientific argument."
+                        }
+                    ],
+                    "ELA - Writing": [
+                        {
+                            code: "W.9-10.10",
+                            text: "Write routinely over extended time frames and shorter time frames for a range of tasks, purposes, and audiences."
+                        }
+                    ]
+                }
+            },
+            georgia: {
+                title: "Georgia Standards of Excellence",
+                sections: {
+                    "Information Technology": [
+                        {
+                            code: "IT-ITS-1",
+                            text: "Students will explore information technology careers, emerging technologies, and pathways."
+                        },
+                        {
+                            code: "IT-WD-5",
+                            text: "Students will evaluate emerging technologies and their impact on society."
+                        }
+                    ],
+                    "Science - Characteristics of Science": [
+                        {
+                            code: "SCSh2",
+                            text: "Students will use standard safety practices for all classroom laboratory and field investigations."
+                        },
+                        {
+                            code: "SCSh3",
+                            text: "Students will identify and investigate problems scientifically."
+                        },
+                        {
+                            code: "SCSh4",
+                            text: "Students use tools and instruments for observing, measuring, and manipulating scientific equipment and materials."
+                        },
+                        {
+                            code: "SCSh8",
+                            text: "Students will understand important features of the process of scientific inquiry."
+                        }
+                    ],
+                    "ELA - Writing": [
+                        {
+                            code: "ELAGSE9-10W10",
+                            text: "Write routinely over extended time frames and shorter time frames for a range of tasks, purposes, and audiences."
+                        }
+                    ]
+                }
+            },
+            north_carolina: {
+                title: "North Carolina Standard Course of Study",
+                sections: {
+                    "Computer Science": [
+                        {
+                            code: "CS.IC.9-12.1",
+                            text: "Evaluate the beneficial and harmful effects that computational artifacts and innovations have on society, economy, and culture."
+                        },
+                        {
+                            code: "CS.IC.9-12.2",
+                            text: "Evaluate the impact of equity, access, and influence on the distribution of computing resources in a global society."
+                        }
+                    ],
+                    "Science - Science as Inquiry": [
+                        {
+                            code: "Inquiry Standards",
+                            text: "Design and conduct scientific investigations; use appropriate tools and techniques to gather and interpret data; think critically and logically to connect evidence and explanations; communicate and defend scientific arguments."
+                        }
+                    ],
+                    "ELA - Writing": [
+                        {
+                            code: "W.9-10.10",
+                            text: "Write routinely over extended time frames and shorter time frames for a range of tasks, purposes, and audiences."
+                        }
+                    ]
+                }
+            },
+            michigan: {
+                title: "Michigan Academic Standards",
+                sections: {
+                    "Computer Science": [
+                        {
+                            code: "HS.IC.SI.1",
+                            text: "Evaluate the ways computing impacts personal, ethical, social, economic, and cultural practices."
+                        },
+                        {
+                            code: "HS.IC.C.1",
+                            text: "Evaluate computational artifacts to maximize their beneficial effects and minimize harmful effects on society."
+                        }
+                    ],
+                    "Science - Inquiry, Reflection and Social Implications": [
+                        {
+                            code: "HS-ETS1-1",
+                            text: "Analyze a major global challenge to specify qualitative and quantitative criteria and constraints for solutions."
+                        },
+                        {
+                            code: "HS-ETS1-2",
+                            text: "Design a solution to a complex real-world problem by breaking it down into smaller, more manageable problems."
+                        },
+                        {
+                            code: "HS-ETS1-3",
+                            text: "Evaluate a solution to a complex real-world problem based on prioritized criteria and trade-offs."
+                        }
+                    ],
+                    "ELA - Writing": [
+                        {
+                            code: "W.9-10.10",
+                            text: "Write routinely over extended time frames and shorter time frames for a range of tasks, purposes, and audiences."
+                        }
+                    ]
+                }
+            },
+            virginia: {
+                title: "Virginia Standards of Learning",
+                sections: {
+                    "Computer Science": [
+                        {
+                            code: "CS.9-12.IC.1",
+                            text: "Analyze the beneficial and harmful effects of computing innovations on society, economy, and culture."
+                        },
+                        {
+                            code: "CS.9-12.IC.2",
+                            text: "Evaluate the ways computing impacts personal, ethical, social, economic, and cultural practices."
+                        }
+                    ],
+                    "Science - Scientific Investigation": [
+                        {
+                            code: "SI.1",
+                            text: "Demonstrate an understanding of scientific reasoning, logic, and the nature of science by planning and conducting investigations."
+                        },
+                        {
+                            code: "SI.3",
+                            text: "Collect, record, analyze, and report data."
+                        },
+                        {
+                            code: "SI.5",
+                            text: "Use current applications to analyze, review, and critique scientific ideas."
+                        }
+                    ],
+                    "ELA - Writing": [
+                        {
+                            code: "9.6",
+                            text: "The student will write in a variety of forms to include expository, persuasive, reflective, and informational texts."
+                        }
+                    ]
+                }
+            },
+            washington: {
+                title: "Washington State Learning Standards",
+                sections: {
+                    "Computer Science": [
+                        {
+                            code: "9-12.IC.SI.01",
+                            text: "Evaluate computational artifacts with regard to improving their beneficial effects and reducing harmful effects on society."
+                        },
+                        {
+                            code: "9-12.IC.C.01",
+                            text: "Evaluate the ways computing innovations impact culture, society, and individuals."
+                        }
+                    ],
+                    "Science - Systems and System Models": [
+                        {
+                            code: "HS-ETS1-2",
+                            text: "Design a solution to a complex real-world problem by breaking it down into smaller, more manageable problems."
+                        },
+                        {
+                            code: "HS-ETS1-3",
+                            text: "Evaluate a solution to a complex real-world problem based on prioritized criteria and trade-offs."
+                        }
+                    ],
+                    "ELA - Writing": [
+                        {
+                            code: "W.9-10.10",
+                            text: "Write routinely over extended time frames and shorter time frames for a range of tasks, purposes, and audiences."
+                        }
+                    ]
+                }
+            },
+            mississippi: {
+                title: "Mississippi College and Career Readiness Standards",
+                sections: {
+                    "Career and Technical Education - IT": [
+                        {
+                            code: "IT.1.1",
+                            text: "Demonstrate knowledge of information technology industry, emerging technologies, and career pathways."
+                        },
+                        {
+                            code: "IT.4.1",
+                            text: "Evaluate the impact of emerging technologies on businesses, industries, and society."
+                        }
+                    ],
+                    "Science - Inquiry": [
+                        {
+                            code: "CCR.Science.RST.9-10.3",
+                            text: "Follow precisely a complex multistep procedure when carrying out experiments, taking measurements, or performing technical tasks."
+                        },
+                        {
+                            code: "CCR.Science.WHST.9-10.9",
+                            text: "Draw evidence from informational texts to support analysis, reflection, and research."
+                        },
+                        {
+                            code: "CCR.Science.WHST.9-10.10",
+                            text: "Write routinely over extended time frames and shorter time frames for a range of discipline-specific tasks, purposes, and audiences."
+                        }
+                    ],
+                    "ELA - Writing": [
+                        {
+                            code: "CCR.Writing.9-12.10",
+                            text: "Write routinely over extended time frames and shorter time frames for a range of tasks, purposes, and audiences."
+                        }
+                    ]
+                }
+            },
+            colorado: {
+                title: "Colorado Academic Standards",
+                sections: {
+                    "Computer Science": [
+                        {
+                            code: "HS.CS.IC.1",
+                            text: "Evaluate the beneficial and harmful effects of computing innovations on society, economy, and culture."
+                        },
+                        {
+                            code: "HS.CS.IC.2",
+                            text: "Evaluate the ways computing impacts personal, ethical, social, economic, and cultural practices."
+                        }
+                    ],
+                    "Science - Inquiry": [
+                        {
+                            code: "SC.HS.1.1",
+                            text: "Ask questions, identify problems, and conduct scientific investigations to find answers or test proposed solutions."
+                        },
+                        {
+                            code: "SC.HS.1.2",
+                            text: "Design, evaluate, and refine solutions to complex problems."
+                        },
+                        {
+                            code: "SC.HS.2.1",
+                            text: "Design and evaluate solutions by specifying constraints and criteria for successful solutions."
+                        }
+                    ],
+                    "Reading, Writing, and Communicating": [
+                        {
+                            code: "RWC.09-10.3.3",
+                            text: "Write narratives to develop real or imagined experiences or events using effective technique, well-chosen details, and well-structured event sequences."
+                        }
+                    ]
+                }
+            },
+            ccss_math: {
+                title: "Common Core State Standards - Mathematics",
+                sections: {
+                    "Mathematical Practices": [
+                        {
+                            code: "MP.1",
+                            text: "Make sense of problems and persevere in solving them. (Applied when designing and conducting AI experiments)"
+                        },
+                        {
+                            code: "MP.3",
+                            text: "Construct viable arguments and critique the reasoning of others. (Applied when evaluating AI responses and documenting observations)"
+                        },
+                        {
+                            code: "MP.5",
+                            text: "Use appropriate tools strategically. (Applied when using an AI model as an experimental tool)"
+                        },
+                        {
+                            code: "MP.6",
+                            text: "Attend to precision. (Applied when documenting experimental observations accurately)"
+                        }
+                    ],
+                    "High School - Statistics & Probability": [
+                        {
+                            code: "S-IC.1",
+                            text: "Understand statistics as a process for making inferences about population parameters based on a random sample from that population."
+                        }
+                    ]
+                }
+            },
+            ngss: {
+                title: "Next Generation Science Standards (NGSS)",
+                sections: {
+                    "Science and Engineering Practices": [
+                        {
+                            code: "SEP-1",
+                            text: "Asking Questions and Defining Problems: Ask questions that arise from examining models or a theory to clarify relationships or to identify problems to be solved."
+                        },
+                        {
+                            code: "SEP-3",
+                            text: "Planning and Carrying Out Investigations: Plan and conduct an investigation individually and collaboratively to produce data to serve as the basis for evidence."
+                        },
+                        {
+                            code: "SEP-4",
+                            text: "Analyzing and Interpreting Data: Analyze data using tools, technologies, and/or models to make valid and reliable scientific claims."
+                        },
+                        {
+                            code: "SEP-6",
+                            text: "Constructing Explanations and Designing Solutions: Construct and revise an explanation based on valid and reliable evidence obtained from a variety of sources."
+                        },
+                        {
+                            code: "SEP-7",
+                            text: "Engaging in Argument from Evidence: Construct, use, and present oral and written arguments supported by empirical evidence and scientific reasoning."
+                        },
+                        {
+                            code: "SEP-8",
+                            text: "Obtaining, Evaluating, and Communicating Information: Critically read scientific literature and evaluate the validity and reliability of the claims, methods, and designs."
+                        }
+                    ],
+                    "Crosscutting Concepts": [
+                        {
+                            code: "CCC-1",
+                            text: "Patterns: Observed patterns guide organization and classification, and they prompt questions about relationships and factors that influence them."
+                        },
+                        {
+                            code: "CCC-4",
+                            text: "Systems and System Models: Models can be used to predict the behavior of a system and test the effects of different variables."
+                        }
+                    ],
+                    "Engineering Design": [
+                        {
+                            code: "HS-ETS1-3",
+                            text: "Evaluate a solution to a complex real-world problem based on criteria including cost, safety, reliability, and societal impacts."
+                        }
+                    ]
+                }
+            },
+            iste: {
+                title: "ISTE Standards for Students",
+                sections: {
+                    "Empowered Learner": [
+                        {
+                            code: "1.a",
+                            text: "Students articulate and set personal learning goals, develop strategies leveraging technology to achieve them, and reflect on the learning process itself to improve learning outcomes."
+                        },
+                        {
+                            code: "1.b",
+                            text: "Students build networks and customize their learning environments in ways that support the learning process."
+                        },
+                        {
+                            code: "1.c",
+                            text: "Students use technology to seek feedback that informs and improves their practice and to demonstrate their learning in a variety of ways."
+                        },
+                        {
+                            code: "1.d",
+                            text: "Students understand the fundamental concepts of technology operations, demonstrate the ability to choose, use and troubleshoot current technologies."
+                        }
+                    ],
+                    "Knowledge Constructor": [
+                        {
+                            code: "3.a",
+                            text: "Students plan and employ effective research strategies to locate information and other resources for their intellectual or creative pursuits."
+                        },
+                        {
+                            code: "3.b",
+                            text: "Students evaluate the accuracy, perspective, credibility and relevance of information, media, data or other resources."
+                        },
+                        {
+                            code: "3.c",
+                            text: "Students curate information from digital resources using a variety of tools and methods to create collections of artifacts that demonstrate meaningful connections or conclusions."
+                        },
+                        {
+                            code: "3.d",
+                            text: "Students build knowledge by actively exploring real-world issues and problems, developing ideas and theories and pursuing answers and solutions."
+                        }
+                    ],
+                    "Innovative Designer": [
+                        {
+                            code: "4.a",
+                            text: "Students know and use a deliberate design process for generating ideas, testing theories, creating innovative artifacts or solving authentic problems."
+                        },
+                        {
+                            code: "4.b",
+                            text: "Students select and use digital tools to plan and manage a design process that considers design constraints and calculated risks."
+                        }
+                    ],
+                    "Computational Thinker": [
+                        {
+                            code: "5.b",
+                            text: "Students collect data or identify relevant data sets, use digital tools to analyze them, and represent data in various ways to facilitate problem-solving and decision-making."
+                        },
+                        {
+                            code: "5.c",
+                            text: "Students break problems into component parts, extract key information, and develop descriptive models to understand complex systems or facilitate problem-solving."
+                        },
+                        {
+                            code: "5.d",
+                            text: "Students understand how automation works and use algorithmic thinking to develop a sequence of steps to create and test automated solutions."
+                        }
+                    ]
+                }
+            },
+            csta: {
+                title: "CSTA K-12 Computer Science Standards",
+                sections: {
+                    "Computing Systems": [
+                        {
+                            code: "3A-CS-01",
+                            text: "Explain how abstractions hide the underlying implementation details of computing systems embedded in everyday objects."
+                        },
+                        {
+                            code: "3A-CS-02",
+                            text: "Compare levels of abstraction and interactions between application software, system software, and hardware layers."
+                        }
+                    ],
+                    "Data & Analysis": [
+                        {
+                            code: "3A-DA-12",
+                            text: "Create computational models that represent the relationships among different elements of data collected from a phenomenon or process."
+                        },
+                        {
+                            code: "3B-DA-05",
+                            text: "Use data analysis tools and techniques to identify patterns in data representing complex systems."
+                        },
+                        {
+                            code: "3B-DA-07",
+                            text: "Evaluate the ability of models and simulations to test and support the refinement of hypotheses."
+                        }
+                    ],
+                    "Algorithms & Programming": [
+                        {
+                            code: "3A-AP-13",
+                            text: "Create prototypes that use algorithms to solve computational problems by leveraging prior student knowledge and personal interests."
+                        },
+                        {
+                            code: "3B-AP-08",
+                            text: "Describe how artificial intelligence drives many software and physical systems."
+                        },
+                        {
+                            code: "3B-AP-16",
+                            text: "Demonstrate code reuse by creating programming solutions using libraries and APIs."
+                        }
+                    ],
+                    "Impacts of Computing": [
+                        {
+                            code: "3A-IC-24",
+                            text: "Evaluate the ways computing impacts personal, ethical, social, economic, and cultural practices."
+                        },
+                        {
+                            code: "3B-IC-25",
+                            text: "Evaluate computational artifacts to maximize their beneficial effects and minimize harmful effects on society."
+                        },
+                        {
+                            code: "3B-IC-26",
+                            text: "Evaluate the impact of equity, access, and influence on the distribution of computing resources in a global society."
+                        },
+                        {
+                            code: "3B-IC-27",
+                            text: "Predict how computational innovations that have revolutionized aspects of our culture might evolve."
+                        }
+                    ]
+                }
+            },
+            tennessee: {
+                title: "Tennessee Academic Standards",
+                sections: {
+                    "Computer Science - Impacts of Computing": [
+                        {
+                            code: "CS.9-12.IC.1",
+                            text: "Evaluate the ways computing impacts personal, ethical, social, economic, and cultural practices. Students examine how AI systems affect daily decisions, employment, and society — core themes throughout this lab."
+                        },
+                        {
+                            code: "CS.9-12.IC.2",
+                            text: "Analyze how computing innovations influence and are influenced by the cultural, economic, and social contexts in which they are designed and used."
+                        },
+                        {
+                            code: "CS.9-12.IC.3",
+                            text: "Evaluate the beneficial and harmful effects of computing innovations on society, economy, and culture. Students in this lab directly investigate AI capabilities and limitations, forming evidence-based judgments about its benefits and risks."
+                        }
+                    ],
+                    "Computer Science - Algorithms, Innovation & Technology": [
+                        {
+                            code: "CS.9-12.AIT.1",
+                            text: "Identify and define problems and form significant questions for investigation. Lab 1.3 is structured around student-designed experiments and scientific inquiry applied to AI systems."
+                        },
+                        {
+                            code: "CS.9-12.AIT.2",
+                            text: "Develop a plan to use technology to find a solution and create projects. Students plan and execute nine structured experiments, selecting prompts and predicting outcomes before observing results."
+                        }
+                    ],
+                    "Computer Science - Digital Citizenship": [
+                        {
+                            code: "CS.9-12.DC.1",
+                            text: "Advocate, demonstrate, and routinely practice safe, legal, and responsible use of information and technology. The lab's ethics section addresses responsible AI interaction, appropriate use, and digital citizenship in AI contexts."
+                        },
+                        {
+                            code: "CS.9-12.DC.2",
+                            text: "Exhibit a positive mindset toward using technology that supports collaboration, learning, and productivity. Students approach AI as a learning tool and collaborative partner for scientific investigation."
+                        }
+                    ],
+                    "Science - Scientific Inquiry": [
+                        {
+                            code: "TN.Science.SEP.1",
+                            text: "Asking Questions and Defining Problems: Formulate testable questions and hypotheses based on observations. Students design and conduct nine structured AI experiments using scientific methodology."
+                        },
+                        {
+                            code: "TN.Science.SEP.3",
+                            text: "Planning and Carrying Out Investigations: Plan and conduct investigations to produce data as the basis for evidence. Students systematically document AI responses, observe patterns, and record findings in field journals."
+                        },
+                        {
+                            code: "TN.Science.SEP.4",
+                            text: "Analyzing and Interpreting Data: Analyze data using tools and models to make valid and reliable claims. Students interpret AI outputs across varied experiment types and draw evidence-based conclusions."
+                        }
+                    ],
+                    "ELA - Writing": [
+                        {
+                            code: "TN.ELA.W.9-10.10",
+                            text: "Write routinely over extended time frames and shorter time frames for a range of tasks, purposes, and audiences. Students maintain a field journal documenting experimental observations throughout the course."
+                        }
+                    ]
+                }
+            },
+            c3: {
+                title: "C3 Framework - College, Career, and Civic Life (National)",
+                sections: {
+                    "Dimension 1 - Developing Questions": [
+                        {
+                            code: "D1.1.9-12",
+                            text: "Explain how a question reflects an enduring issue in the field."
+                        },
+                        {
+                            code: "D1.5.9-12",
+                            text: "Determine the kinds of sources that will be helpful in answering compelling and supporting questions, taking into consideration multiple points of view in the sources."
+                        }
+                    ],
+                    "Dimension 2 - Economics": [
+                        {
+                            code: "D2.Eco.14.9-12",
+                            text: "Analyze how technological innovations have affected economic decision-making and behaviors."
+                        }
+                    ],
+                    "Dimension 3 - Gathering and Evaluating Sources": [
+                        {
+                            code: "D3.1.9-12",
+                            text: "Gather relevant information from multiple sources representing a wide range of views while using the origin, authority, structure, context, and corroborative value of the sources to guide the selection."
+                        },
+                        {
+                            code: "D3.2.9-12",
+                            text: "Evaluate the credibility of a source by examining how experts value the source."
+                        },
+                        {
+                            code: "D3.3.9-12",
+                            text: "Identify evidence that draws information directly and substantively from multiple sources to detect inconsistencies in evidence in order to revise or strengthen claims."
+                        },
+                        {
+                            code: "D3.4.9-12",
+                            text: "Refine claims and counterclaims attending to precision, significance, and knowledge conveyed through the claim while pointing out the strengths and limitations of both."
+                        }
+                    ],
+                    "Dimension 4 - Communicating Conclusions": [
+                        {
+                            code: "D4.1.9-12",
+                            text: "Construct arguments using precise and knowledgeable claims, with evidence from multiple sources, while acknowledging counterclaims and evidentiary weaknesses."
+                        },
+                        {
+                            code: "D4.2.9-12",
+                            text: "Construct explanations using sound reasoning, correct sequence (linear or non-linear), examples, and details with significant and pertinent information and data, while acknowledging the strengths and weaknesses of the explanations."
+                        },
+                        {
+                            code: "D4.3.9-12",
+                            text: "Present adaptations of arguments and explanations that feature evocative ideas and perspectives on issues and topics to reach a range of audiences and venues outside the classroom."
+                        }
+                    ]
+                }
+            }
+        };
+
+        document.getElementById('stateSelector').addEventListener('change', function() {
+            const selectedState = this.value;
+            const displayDiv = document.getElementById('standardsDisplay');
+            
+            if (selectedState && standardsData[selectedState]) {
+                displayStandards(selectedState);
+                displayDiv.style.display = 'block';
+            } else {
+                displayDiv.style.display = 'none';
+            }
+        });
+
+        function displayStandards(state) {
+            const data = standardsData[state];
+            const displayDiv = document.getElementById('standardsDisplay');
+            
+            let html = `
+                <div class="standards-header">
+                    <h2>${data.title}</h2>
+                    <p>Standards addressed by Lab 1.3: Meet Your AI Lab Partner</p>
+                </div>
+            `;
+            
+            for (const [sectionName, standards] of Object.entries(data.sections)) {
+                html += `
+                    <div class="standards-section">
+                        <h3>${sectionName}</h3>
+                `;
+                
+                standards.forEach(standard => {
+                    html += `
+                        <div class="standard-item">
+                            <div class="standard-code">${standard.code}</div>
+                            <div class="standard-text">${standard.text}</div>
+                        </div>
+                    `;
+                });
+                
+                html += `</div>`;
+            }
+            
+            displayDiv.innerHTML = html;
+        }
+    </script>
+</body>
+</html>
